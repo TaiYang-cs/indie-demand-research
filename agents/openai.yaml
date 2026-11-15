@@ -1,0 +1,4 @@
+interface:
+  display_name: "独立开发需求调研"
+  short_description: "广泛研究工具市场与用户需求，推导横向或垂直定位、首版制作方式和商业验证"
+  default_prompt: "使用 $indie-demand-research 广泛调研我的工具方向，从市场环境和真实用户证据比较横向与垂直定位，给出优先切入场景、首版制作方案及验证步骤。"
