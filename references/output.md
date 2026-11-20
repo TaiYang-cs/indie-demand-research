@@ -25,7 +25,7 @@
 
 覆盖表使用“类别｜平台及访问方式｜选择理由/查询｜状态｜发现/缺口影响”。同平台可以汇总展示，但实际查询保留在 `searches`；重要未查渠道用 `not_run` 加理由。不得把候选渠道表直接复制成已检索清单。
 
-## 完整试跑的文件
+## 完整调研的交付文件
 
 - `report.md`：上述完整分析；每条关键判断引用证据 ID 和原始链接。只完成部分覆盖时在开头说明。
 - `evidence.json`：研究范围、实际检索记录、入选证据、待核实线索和排除原因。
@@ -73,9 +73,11 @@
 Python 3.10+，只使用标准库：
 
 ```sh
-python scripts/evidence.py examples/yejian-2026-11-15/evidence.json --public
-python scripts/evidence.py examples/yejian-2026-11-15/evidence.json --csv output/evidence.csv --summary output/summary.json
+python scripts/evidence.py examples/evidence-format.json --public
+python scripts/evidence.py evidence.json --csv output/evidence.csv --summary output/summary.json
 python -m unittest discover -s tests -v
 ```
+
+[格式样例](../examples/evidence-format.json)仅演示字段，模拟记录使用 `observation: synthetic`、`status: excluded`，不计入真实证据。实际研究使用自己的 `evidence.json`，不要沿用样例的日期、链接或内容。
 
 `--public` 拒绝私有材料定位，仍需人工检查正文和公开数据是否含个人信息。CSV 做公式前缀防护，但导出不代表事实核验完成。脚本只校验台账结构与分类冲突，不检查搜索覆盖、S 背景材料、市场分析、定位或制作卡。交付前人工沿着每个优先 O 反查 M/T/E/S 的有效引用、原始范围和反例，区分用户要求与实现假设。发布只保留必要转述与公开定位，不包含账号凭据、订单原文或工作区绝对路径。

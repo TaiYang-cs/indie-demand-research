@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_id": "format-example",
+  "as_of": "2026-11-20",
+  "product": "票据整理工具（格式演示）",
+  "audience": "格式演示，不代表已发现目标用户",
+  "mode": "offline",
+  "scope": "仅演示 JSON 字段与检查命令；未执行检索，不包含真实用户材料或研究结论。",
+  "searches": [],
+  "records": [
+    {
+      "id": "DEMO-01",
+      "source": "https://example.com/format-demo",
+      "locator": "格式占位链接，不是真实来源",
+      "channel": "模拟格式样例",
+      "language": "zh-CN",
+      "published_at": null,
+      "date_note": "模拟内容，没有真实发布日期；accessed_at 仅表示样例编写日期。",
+      "accessed_at": "2026-11-20",
+      "access": "prior_record",
+      "origin": "historical",
+      "group_id": "format-example",
+      "subject_id": null,
+      "observation": "synthetic",
+      "status": "excluded",
+      "reason": "只演示字段，排除出全部真实证据与支付统计。",
+      "summary": "演示怎样记录一个待验证的票据整理设想；没有用户反馈。",
+      "job": null,
+      "pain": null,
+      "consequence": null,
+      "alternative": null,
+      "alternative_result": null,
+      "payment": {
+        "kind": "none",
+        "target": "none",
+        "details": null,
+        "verification": null
+      },
+      "counterevidence": null,
+      "limitation": "不得将本条记录用作需求、市场、购买或盈利依据。"
+    }
+  ]
+}
