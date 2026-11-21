@@ -1,18 +1,22 @@
 # 独立开发需求调研
 
-**从真实用户经历和市场供给出发，找到工具产品的切入场景，并把依据转成定位、首版方案和验证步骤。**
+**从商机发现到快速排雷，再到深入调研：把真实需求、AI 替代风险、冷启动分发和收支条件一起判断。**
 
-`indie-demand-research` 是一个面向工具类独立开发者的完整、可独立安装的中文 Skill。向助手提供一个产品方向、现有项目或一批用户反馈，即可开展需求发现、竞品研究、产品定位与商业验证规划。
+`indie-demand-research` 是一个面向工具类独立开发者的完整、可独立安装的中文 Skill。尚无方向时，从经营线索、平台变化与工作流发现候选；已有方向、项目或反馈时，按投入阶段开展初筛、竞品研究、定位与商业验证规划。当前版本：`0.4.0`。
 
 ## 能帮你做什么
 
 | 你正在考虑的问题 | Skill 提供的帮助 |
 | --- | --- |
+| 没有点子，去哪里找候选？ | 从微型业务挂牌、平台更新、重复手工流程寻找待验证命题，区分收入自述与核验 |
+| 能先花十几分钟排雷吗？ | 用一页卡检查最强替代、任务后果、付款线索及渠道，不要求先填 JSON |
 | 这个方向有什么真实需求？ | 跨渠道查找用户经历，梳理任务、困难、后果和现有解决办法 |
 | 市面上已经有哪些选择？ | 比较竞品、免费替代、收费边界、维护情况与迁移成本 |
 | 应该服务哪些人、先解决什么？ | 比较横向、垂直和单环节定位，将候选机会对应到用户证据与反例 |
 | 第一版具体做成什么？ | 给出使用流程、功能范围、可复用能力、数据与服务依赖及制作次序 |
 | 怎样判断值得继续投入？ | 设计实际任务、重复使用、迁移和支付验证，明确继续或停止的条件 |
+| 会被模型或平台直接替代吗？ | 原生同任务对照、非模型价值及依赖检查，纯提示词/API 包装无额外价值时标红 |
+| 做出来后从哪里获得第一批客户？ | 前置检查具体宿主/关键词/发布规则、单客贡献和可承担获客成本 |
 
 已有产品会先核对当前能力；尚未确定产品形态时，先研究人群与任务。每个优先方案都要能回到来源，缺少依据的部分保留为假设。
 
@@ -27,7 +31,7 @@ git clone https://github.com/TaiYang-cs/indie-demand-research.git "$HOME/.codex/
 如果设置了 `CODEX_HOME`，改为安装到该目录下的 `skills/indie-demand-research`。目标位置已有同名 skill 时，先检查本地修改。让宿主重新加载技能后，用 `$indie-demand-research` 调用：
 
 ```text
-使用 $indie-demand-research 调研面向中文自由职业者的票据整理工具。
+使用 $indie-demand-research 深入调研面向中文自由职业者的票据整理工具。
 目标平台是桌面端，希望个人能够维护，优先考虑本地处理。
 请研究用户现有工作流、竞品和免费替代，比较值得切入的人群与任务，
 给出有来源的定位建议、首版范围、实现依赖和下一项验证。
@@ -42,11 +46,11 @@ git clone https://github.com/TaiYang-cs/indie-demand-research.git "$HOME/.codex/
 - **分析已有反馈：**「只分析我提供的评论，整理需求、反例和证据缺口，不执行联网搜索。」
 - **完成专项研究：**「只核对这些竞品当前的价格、免费边界和导出能力，保留来源与日期。」
 
-只给一个方向时，默认开展较深入的完整调研；指定时间、预算或窄范围时按要求缩减。更多可直接使用的提示词见 [调用示例](examples/usage.md)。
+只给一个方向时，默认先做约 15 分钟的快速排雷；明确要求完整/深入研究时直接深度建档。初筛不要求证据 JSON、编码或脚本；准备较大投入（例如两周以上）时建议升级深查，复用已有来源。指定时间、预算或窄范围时按要求缩减。更多提示词见 [调用示例](examples/usage.md)。
 
 ## 你会拿到什么
 
-聊天中先给出当前建议、主要理由和关键未知，完整调研再交付以下文件：
+聊天中先给出当前建议、主要理由和关键未知。**快速排雷只需一页卡、原始链接/定位/日期和下一项验证**，模板见 [快速排雷卡](templates/quick-check.md)。深度建档再交付以下文件：
 
 | 文件 | 内容 |
 | --- | --- |
@@ -59,7 +63,9 @@ git clone https://github.com/TaiYang-cs/indie-demand-research.git "$HOME/.codex/
 
 ## 调研如何展开
 
-**界定人群与任务 → 广泛检索 → 核对原始材料 → 比较市场与替代 → 匹配定位与证据 → 制定首版和验证方案。**
+**发现候选（已有方向则跳过） → 快速排雷或直接深查 → 并行考虑痛点、AI 替代与分发 → 核对市场和证据 → 制定首版及验证。**
+
+收入挂牌不是盈利证明，低频不自动等于无价值，低价买断也不自动等于不可做。已经核实的等价替代或不可承受的获客成本会阻止当前方案直接进入长期开发；证据不足时保留未知，优先做能改变决定的验证。
 
 渠道根据目标地区、用户和产品形态选择，完整调研覆盖四类问题：
 
@@ -76,33 +82,40 @@ git clone https://github.com/TaiYang-cs/indie-demand-research.git "$HOME/.codex/
 
 - **研究执行：** 由宿主助手提供文件读取、联网搜索、浏览或相应连接器；可用渠道取决于宿主能力和页面访问条件。
 - **离线使用：** 可分析已有评论、访谈和研究材料，并注明尚未联网核实的部分。
-- **本地脚本：** 仅检查与导出时需要 Python 3.10+，无需第三方 Python 依赖。
+- **本地脚本：** 生成搜索计划、检查证据与导出矩阵时需要 Python 3.10+，无需第三方 Python 依赖。
 
 本仓库提供研究指令、参考方法、模板和证据工具，不自带平台账号或自动爬虫，也不要求单独部署服务器。联网调用的额度和费用取决于宿主。研究建议与制作卡交付后，开发、联系用户、收费试验和发布按用户的具体授权执行。
 
-## 证据检查与导出
+## 搜索计划、竞品矩阵与证据导出
 
 在 skill 根目录中运行：
 
 ```sh
+python scripts/research.py queries --product "票据整理" --audience "自由职业者" --language zh --output output/queries.md
+python scripts/research.py compare evidence.json --markdown output/competitors.md --html output/competitors.html
 python scripts/evidence.py examples/evidence-format.json --public
 python scripts/evidence.py evidence.json --csv output/evidence.csv --summary output/summary.json
 ```
 
 [格式样例](examples/evidence-format.json)使用明确标记并排除出真实证据的模拟记录，仅用于了解字段和试用命令。实际研究请使用自己的 `evidence.json`。
 
-脚本检查日期、来源定位、重复记录和部分分类冲突，并对 CSV 公式前缀做防护。它不执行搜索或事实核验，也不自动判断需求价值；详细字段见 [交付与数据格式](references/output.md)。
+`research.py queries` 生成 Google、Reddit、GitHub、X 的复合查询与链接，不执行搜索。`compare` 从账本中可选的 `competitors` 字段生成带证据引用的价格/免费边界/功能表，未知不补全，官方宣称与用户自述保留标签；不会从自由文本猜价格或跨币种排序。字段与完整用法见 [研究助手](references/research-tools.md)。
+
+`evidence.py` 保持原有命令及 JSON 1.0 兼容，检查日期、来源定位、重复记录和部分分类冲突，并对 CSV 公式前缀做防护。两个脚本都不执行事实核验或自动判断需求价值；证据字段见 [交付与数据格式](references/output.md)。
 
 ## 文件导航
 
 | 入口 | 用途 |
 | --- | --- |
 | [SKILL.md](SKILL.md) | 助手执行入口、研究流程与证据要求 |
+| [机会发现](references/discovery.md) · [快速排雷](references/quick-check.md) | 从无方向到候选、用一页卡决定下一步 |
+| [AI 与平台风险](references/ai-defensibility.md) · [冷启动分发](references/distribution.md) | 原生替代测试、渠道可行性与收支边界 |
 | [检索渠道](references/channels.md) · [广泛调研](references/research-depth.md) | 渠道选择、搜索覆盖、分批采样与停止条件 |
 | [证据判断](references/evidence.md) · [市场分析](references/market.md) | 用户经历、支付性质、竞品与竞争条件 |
 | [定位方法](references/positioning.md) · [商业验证](references/business.md) | 机会选择、首版制作与投入验证 |
 | [制作卡模板](templates/opportunity-brief.md) | 将候选定位写成可讨论、可验证的方案 |
 | [交付格式](references/output.md) · [调用示例](examples/usage.md) | 文件格式与常见任务提示词 |
+| [研究助手](references/research-tools.md) | 搜索矩阵、带证据引用的 Markdown/HTML 竞品表 |
 
 ## 许可与贡献
 
