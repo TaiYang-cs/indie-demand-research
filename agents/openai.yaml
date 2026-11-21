@@ -1,4 +1,4 @@
 interface:
   display_name: "独立开发需求调研"
-  short_description: "发现工具商机，按快速排雷或深度调研检查需求、AI 替代与冷启动分发，给出验证建议"
-  default_prompt: "使用 $indie-demand-research 评估我的工具方向，先快速检查真实任务、AI/平台替代、付款线索及冷启动分发，再建议是否值得深入调研或做最小验证。"
+  short_description: "三阶熔断评估工具商机：先查 AI、免费替代和自然分发，确认后取证、精算与设计验证"
+  default_prompt: "使用 $indie-demand-research 评估我的工具方向，先做 Gate 1 排雷并展示裁决后停下，等我确认再靶向取证和检查卖点、迁移理由与单客压力成本。"

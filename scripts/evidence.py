@@ -1,4 +1,4 @@
-"""Validate a research ledger and export it; never infer demand or payment."""
+"""Validate evidence; optionally check opportunity references, counterevidence and unit economics."""
 import argparse
 from collections import Counter
 import csv
@@ -115,6 +115,10 @@ def validate(data, public=False):
             errors.append(f'{path}.status is invalid')
         if row.get('observation') not in ('user_report', 'vendor_claim', 'observed_behavior', 'analyst_hypothesis', 'synthetic'):
             errors.append(f'{path}.observation is invalid')
+        if 'signals' in row:
+            signals = row['signals']
+            if not isinstance(signals, list) or any(s != 'free_alternative_sufficient' for s in signals) or len(signals) > 1:
+                errors.append(f'{path}.signals must be [] or [free_alternative_sufficient]')
         if row.get('status') == 'included':
             if row.get('access') == 'snippet':
                 errors.append(f'{path}: a snippet cannot be included as original evidence')
@@ -206,17 +210,34 @@ def main():
     parser.add_argument('--public', action='store_true', help='Reject private material/path locators')
     parser.add_argument('--csv', type=Path)
     parser.add_argument('--summary', type=Path)
+    parser.add_argument('--opportunities', type=Path, help='Check a Gate 3 Markdown card against evidence and costs')
+    parser.add_argument('--strict-warnings', action='store_true', help='Block on unresolved migration warnings (exit 2)')
     args = parser.parse_args()
-    paths = [args.ledger.resolve()] + [p.resolve() for p in [args.csv, args.summary] if p]
+    paths = [p.resolve() for p in [args.ledger, args.opportunities, args.csv, args.summary] if p]
     if len(paths) != len(set(paths)):
         parser.error('Input and output paths must be distinct')
+    if args.strict_warnings and not args.opportunities:
+        parser.error('--strict-warnings requires --opportunities')
     try:
-        data = json.loads(args.ledger.read_text(encoding='utf-8-sig'))
+        from business import lint_business, strict_json
+        data = strict_json(args.ledger.read_text(encoding='utf-8-sig'))
         errors = validate(data, public=args.public)
         if errors:
             for error in errors: print(error, file=sys.stderr)
             return 1
         summary = summarize(data)
+        if args.opportunities:
+            result = lint_business(data, args.opportunities.read_text(encoding='utf-8-sig'), public=args.public)
+            for error in result['errors']:
+                print(error, file=sys.stderr)
+            for warning in result['warnings']:
+                print(warning, file=sys.stderr)
+            # Validate all artifacts before any export; a failing card cannot create a success summary.
+            if result['errors']:
+                return 1
+            if args.strict_warnings and result['warnings']:
+                return 2
+            summary['business_check'] = result
         if args.csv: export_csv(data['records'], args.csv)
         if args.summary:
             args.summary.parent.mkdir(parents=True, exist_ok=True)
