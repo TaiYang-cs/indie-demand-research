@@ -1,4 +1,4 @@
 interface:
-  display_name: "独立开发需求调研"
-  short_description: "三阶熔断评估工具商机：先查 AI、免费替代和自然分发，确认后取证、精算与设计验证"
-  default_prompt: "使用 $indie-demand-research 评估我的工具方向，先做 Gate 1 排雷并展示裁决后停下，等我确认再靶向取证和检查卖点、迁移理由与单客压力成本。"
+  display_name: "Indie Demand Research"
+  short_description: "Screen tool ideas, user evidence, and unit economics"
+  default_prompt: "Use $indie-demand-research to evaluate my software tool idea in English, show the Gate 1 decision, and stop for my confirmation before deeper evidence research, switching analysis, and cost checks."

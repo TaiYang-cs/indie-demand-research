@@ -1,157 +1,169 @@
 # indie-demand-research
 
-**动手开发之前，先判断一个工具值不值得做。**
+**Decide whether a software tool is worth building before you build it.**
 
-这是一个给 AI 助手使用的独立开发需求调研 Skill，也就是一套供助手读取的工作说明和配套工具。你提供一个点子、现有项目或用户反馈，它会帮你查现有产品、寻找真实用户经历、分析获客方式和使用成本，再建议是停止、继续调查，还是做一次小规模验证。
+An AI assistant skill for independent developers who want to investigate demand before investing in a product. Give it an idea, an existing project, or customer feedback. It examines real user experiences, existing alternatives, acquisition channels, and delivery costs, then helps you decide whether to stop, investigate further, or run a small validation.
 
-它适合准备做收费小工具、浏览器插件或桌面软件的个人开发者，尤其适合这些情况：
+A skill is a set of instructions and supporting tools that an AI assistant reads. This repository provides that workflow; your assistant supplies the browsing and file tools needed to carry it out.
 
-- 有一个点子，想知道用户是否真的需要。
-- 已经做出原型，想判断还有没有值得继续投入的理由。
-- 技术准备好了，但还没有明确方向。
-- 找到了抱怨和需求，却不知道用户为什么会换产品、又会从哪里找到你。
+## Who it is for
 
-## 它会帮你回答什么
+Solo developers considering a paid utility, browser extension, desktop app, or small SaaS product, especially when:
 
-| 你的问题 | 它会检查什么 |
+- You have an idea but do not know whether people need it.
+- You have a prototype and need a reason to keep investing.
+- You know how to build software but have no clear direction yet.
+- You have found complaints but cannot explain why users would switch or how they would find your product.
+
+## Questions it helps answer
+
+| Your question | What the skill checks |
 | --- | --- |
-| 这个功能值得单独做成产品吗？ | 用户现在怎样完成任务，现有工具还缺哪一步 |
-| 会不会被 AI 或平台自带功能替代？ | 核心价值是否只是一段提示词，还是包含文件处理、本地执行、业务流程等实际交付 |
-| 已有免费工具，别人为什么还要用我的？ | 免费方案的优势、剩余问题，以及用户更换工具的理由 |
-| 第一批用户从哪里来？ | 具体的商店搜索、长尾关键词或垂直社区，能否按规则进入 |
-| 收费之后会不会越用越亏？ | 每位客户的收入，能否覆盖模型调用、支付、服务和支持成本 |
-| 下一步应该投入多少？ | 最小可用范围、一次短期验证，以及什么结果出现就应该停下 |
+| Is this feature worth turning into a product? | How users complete the task today and what existing tools leave unfinished |
+| Could native AI or the host platform replace it? | Whether the value goes beyond prompts into file handling, local execution, or a concrete business workflow |
+| Why would anyone switch from a free tool? | The strongest free alternative, its remaining limitations, and evidence of a reason to switch |
+| Where could the first users come from? | Specific marketplace searches, task keywords, or relevant communities with a permitted way to enter |
+| Could heavy users make the product unprofitable? | Revenue per customer against model usage, payment fees, and other delivery costs |
+| What should I invest in next? | One narrow validation, its time budget, and conditions for stopping |
 
-调研中的事实会保留来源和日期。用户自述、厂商宣传、研究推断和真实交易分开记录；查不到的内容保留未知。
+Findings retain sources and dates. User reports, vendor claims, research assumptions, and verified transactions remain separate. Missing information stays unknown.
 
-## 使用过程
+## How it works
 
-整个过程分成三步。你可以随时查看依据，决定是否继续。
+### Gate 1: Screen each candidate in up to 15 minutes
 
-### 1. 先用最多 15 分钟初筛
+The assistant checks three reasons to stop early:
 
-先检查三个可能让项目不值得继续的原因：
+1. Native AI or the host platform already completes the core task, with no demonstrated additional delivery value.
+2. There is no accessible acquisition route without buying traffic.
+3. A free alternative is sufficient and there is no concrete reason to switch.
 
-1. 核心任务已经能被原生 AI 或平台功能轻松完成，没有其他可证明的交付价值。
-2. 找不到可以进入的自然获客渠道，只能依赖买量。
-3. 免费替代已经足够好，没有具体的更换理由。
+You get a short decision with supporting links and unresolved questions. Insufficient evidence can also stop a candidate; that is a conservative investment decision, not proof that no market exists.
 
-这一轮只给简短结论、依据和未知项，不先做一份庞大的研究报告。如果建议继续，**助手会先停下，等你确认后再深入调查**。你最初说“做完整调研”，也不会自动跳过这个确认点。
+**The assistant stops after showing its decision and waits for your confirmation before deeper research.** An initial request for a complete investigation does not bypass this checkpoint. A pass means permission to continue gathering evidence, not approval to build or a prediction of profit.
 
-执行时，“就地处死”表示停止本轮候选；“允许立项”只表示值得继续取证。材料不足也可能导致本轮不放行，这不等于证明市场没有需求。
+### Gate 2: Investigate only what could change the decision
 
-### 2. 只调查影响决定的问题
+After you confirm a candidate, the assistant investigates the important unknowns:
 
-你确认后，助手再查真实用户经历、竞品和替代办法，重点回答仍然不清楚的问题，例如：
+- What happened the last time a user encountered the problem?
+- What time, money, or operational cost did it cause?
+- Why did the user not choose an existing free solution?
+- Has anyone paid for the same outcome?
+- Has a newer product version already fixed the reported problem?
 
-- 用户最近一次遇到这个问题时，具体付出了什么代价？
-- 为什么没有采用现成的免费办法？
-- 已有人为同一结果付过钱吗？
-- 这个问题是不是已经被新版产品修复了？
+Evidence is saved in small batches, with a short checkpoint for resuming later. New evidence that defeats the opportunity stops the investigation. There is no default requirement to collect hundreds of pages.
 
-证据分批保存，进度会留下简短记录，方便下次接着研究。发现新的关键反例就停止，不为了凑材料数量继续搜。
+### Gate 3: Check the proposal and costs before validation
 
-### 3. 给出一个小范围方案，算清成本再验证
+For candidates that survive, the assistant prepares a focused validation card:
 
-对仍值得继续的候选，整理一张可执行的验证卡，说明：
+- One audience and one task for the initial product scope.
+- User evidence supporting each proposed selling point.
+- Reasons users might leave their current solution.
+- Costs under normal and heavy usage.
+- The next validation and clear conditions for stopping.
 
-- 第一版为谁解决哪一个具体步骤。
-- 每个拟议卖点对应哪些用户材料。
-- 用户为什么可能放弃现有办法。
-- 正常和重度使用时，每位客户大致能留下多少收入。
-- 接下来约 48 小时先验证什么，以及何时停止投入。
+The default validation budget is about 48 hours. This is a time budget for testing a key assumption, not a promise to finish every product in two days. Complex file, hardware, or compliance work may need a narrower feasibility test first.
 
-这里的 48 小时是验证时间预算，不承诺两天做完任何产品。对于复杂的格式、硬件或合规项目，可以先验证风险最大的一个环节。
+## Get started
 
-## 怎样开始
-
-将整个仓库安装到支持 Skill 的助手中，再用自然语言提出任务即可。以 Codex 为例：
+Install the whole repository in an assistant that supports skills. For Codex with its default home directory:
 
 ```sh
 git clone https://github.com/TaiYang-cs/indie-demand-research.git "$HOME/.codex/skills/indie-demand-research"
 ```
 
-如果设置了 `CODEX_HOME`，安装到该目录下的 `skills/indie-demand-research`。已有安装时先检查本地修改，再更新。重新加载技能后，可以这样说：
+If you have set `CODEX_HOME`, install under its `skills/indie-demand-research` directory instead. Check for local changes before updating an existing installation, then reload your assistant's skills.
+
+Try an idea you already have:
 
 ```text
-使用 $indie-demand-research 评估面向自由职业者的票据整理工具。
-我一个人开发和维护，每周能投入 10 小时，希望做桌面端。
-先看看现有 AI 和免费工具能做到什么、还有什么真实问题，
-以及第一批用户可能从哪里找到我。
-给出初筛结论后先停下，等我决定是否继续。
+Use $indie-demand-research to evaluate a receipt organizer for freelancers.
+I will build and maintain it alone, with 10 hours per week, as a desktop app.
+Start by checking native AI, free alternatives, remaining user problems,
+and where the first users could discover it.
+Write your findings in English. Show the Gate 1 decision and stop for my confirmation.
 ```
 
-没有点子时：
+Or ask it to find candidates:
 
 ```text
-使用 $indie-demand-research 帮我寻找工具类独立开发方向。
-我熟悉 Python，擅长文件处理，目标是中文专业用户。
-请从真实工作流程、已有经营线索和平台变化中寻找少量候选，
-先筛最值得查的一项，不要直接开始开发。
+Use $indie-demand-research to find three possible software tool opportunities.
+I know Python and file processing, have 10 hours per week, and have no preferred industry.
+Look for sourced leads in recurring manual workflows, existing businesses,
+and platform changes. Run Gate 1 for each candidate, report in English,
+and stop before deeper research or development.
 ```
 
-也可以只查一件事，例如“比较这三款工具的价格和免费边界”，或“只分析我提供的评论，不联网”。更多提示词见 [调用示例](examples/usage.md)。
+You can also request a limited task, such as comparing three products' prices and free tiers, or analyzing only the feedback you provide without browsing. See [more prompt examples](examples/usage.md).
 
-## 你会拿到什么
+**Documentation language:** This introduction, the prompt examples, and skill display information are in English. Detailed instructions, methodology, templates, and the field-test report are currently in Chinese. You can ask your assistant to explain them and report in your preferred language.
 
-| 进行到哪一步 | 交付内容 |
+## What you receive
+
+| Stage | Deliverable |
 | --- | --- |
-| 初筛 | 一页继续或停止的建议，附来源和主要未知 |
-| 确认后的调查 | 带原始定位的证据记录，以及方便恢复任务的简短进度 |
-| 方案与验证 | 一个具体切入点、卖点依据、成本情景、下一项验证和退出条件 |
+| Initial screening | A short stop-or-continue decision, sources, and key unknowns |
+| Confirmed investigation | Evidence records with original source locations and a checkpoint for resuming |
+| Proposal and validation | One concrete task, supporting evidence, cost scenarios, the next test, and stopping conditions |
 
-详细调查时，助手会将这些内容保存为 `evidence.json`、`checkpoint.md`、`opportunities.md` 等文件。你可以先读结论，再按需要回查原始材料；字段说明放在 [交付格式](references/output.md) 中。
+During deeper research, the assistant saves files such as `evidence.json`, `checkpoint.md`, and `opportunities.md`. Read the conclusion first and follow the references when you need to inspect the underlying material. See [output formats](references/output.md) for details.
 
-## 配套工具能做什么
+## Local tools
 
-仓库附带两个本地 Python 脚本：
+The repository includes Python command-line tools:
 
-- **`evidence.py`**：检查证据记录和卖点引用，提示未回应的免费替代反例，并计算重度使用下的成本。已核实解决的旧问题不能再支撑“当前还有这个缺口”的卖点；压力情景下亏损的无限订阅方案会被阻断。
-- **`research.py`**：生成 Google、Reddit、GitHub、X 的搜索查询，或根据已录入材料导出带来源的 Markdown/HTML 竞品表。
+- **`evidence.py`** validates evidence records and selling-point references, flags unanswered counterevidence about sufficient free alternatives, and runs cost checks through `business.py`. Resolved historical issues cannot support claims of a current gap. An unlimited subscription that loses money under the heavy-usage stress test is blocked.
+- **`research.py`** generates search queries for Google, Reddit, GitHub, and X, or exports a source-linked competitor table in Markdown or HTML from recorded evidence.
 
-脚本需要 **Python 3.10+**，只使用标准库。实际网页检索由宿主助手提供；脚本本身不联网采集数据。没有联网能力时，可以分析已有材料，并说明尚未核实当前市场的部分。
+The tools require **Python 3.10+** and use only the standard library. They do not collect web data themselves. Browsing comes from your assistant; without it, the skill can analyze supplied material and identify what has not been checked against the current market.
 
 <details>
-<summary>查看脚本命令</summary>
+<summary>Command examples</summary>
 
-在仓库目录运行，输入文件由相应阶段的调查准备：
+Run these from the repository directory after preparing the input files in the appropriate research stage:
 
 ```sh
-# 检查证据记录
+# Validate evidence records
 python scripts/evidence.py evidence.json
 
-# 检查方案引用与成本，未解决的预警也会阻断
+# Check proposal references and costs; unresolved warnings also block completion
 python scripts/evidence.py evidence.json --opportunities opportunities.md --strict-warnings --summary check.json
 
-# 生成搜索计划；此命令不执行搜索
-python scripts/research.py queries --product "票据整理" --audience "自由职业者" --language zh --output output/queries.md
+# Generate queries without executing searches
+python scripts/research.py queries --product "receipt organizer" --audience "freelancers" --language en --output output/queries.md
 ```
 
-详细说明见 [研究助手](references/research-tools.md) 和 [方案检查规则](references/logic-check.md)。
+See [research tools](references/research-tools.md) and [proposal validation rules](references/logic-check.md).
 
 </details>
 
-## 一个实际试跑
+## A real field test
 
-我们用“OneNote 笔记迁移到 Obsidian”做过试跑。初筛发现官方免费导入功能已覆盖通用需求，较窄的 XPS 场景也存在免费中转候选路径，因此停止了继续调查，没有直接给出开发方案。
+We tested the workflow on migrating OneNote notes to Obsidian. Screening found that the official free importer covered the general use case, while a narrower XPS scenario also had a candidate free conversion route. The investigation stopped without recommending development.
 
-这次测试还发现并修复了一个问题：已修复的旧缺陷仍可能被当作当前需求。现在这类记录可以保留作反证，但不能再直接支持当前缺口的卖点。
+The test also exposed a validation problem: a resolved historical defect could still be cited as an unmet current need. That was fixed. Such records can remain as counterevidence, but cannot directly support selling points about a current gap.
 
-[查看完整试跑、控制回放与修复记录](examples/field-test-onenote-20261121.md)。记录中明确区分了真实取证、等待确认的状态回放和假设成本计算。
+Read the [field test, controlled replays, and fix record](examples/field-test-onenote-20261121.md). It distinguishes actual research from checkpoint replays and hypothetical cost calculations.
 
-## 使用边界
+## Limits
 
-它能帮助你减少没有依据的投入，但最终仍需要真实用户的使用、更换和付款行为来验证商业结果。脚本检查通过，只表示引用资格、结构和算式通过，不代表引文语义正确或产品一定赚钱。
+The skill helps reduce unsupported investment. Real usage, switching, and payment behavior are still needed to validate commercial outcomes. Passing the scripts means that reference eligibility, structure, and the supplied calculations passed; it does not establish that a quotation was interpreted correctly or that a product will be profitable.
 
-模型未来会发展到什么程度、用户会不会付费、自然渠道能带来多少客户，都需要保留不确定性。“不买广告”也不意味着没有时间、内容和服务成本。
+Future model capabilities, willingness to pay, and acquisition results remain uncertain. Acquisition without ads still takes time, content, and support work.
 
-调研结束后，开发、联系用户、发帖、投放或收费，按你的具体授权执行。公开仓库不应包含私人客户材料、凭据或订单原文。
+Research does not automatically authorize development, outreach, posting, advertising, or charging customers. Keep private customer material, credentials, and original orders out of this public repository.
 
-## 进一步阅读与贡献
+## Further reading and contributions
 
-- [SKILL.md](SKILL.md)：助手实际遵循的流程。
-- [方案卡模板](templates/opportunity-brief.md)：查看最终验证卡的内容。
-- [方法来源](references/provenance.md)：参考方法、归属和发布范围。
-- [MIT 许可](LICENSE)：使用与分发条款。
+- [SKILL.md](SKILL.md): the workflow the assistant follows.
+- [Opportunity brief template](templates/opportunity-brief.md): the final validation card structure.
+- [Methodology and attribution](references/provenance.md): sources, adaptations, and publication boundaries.
+- [MIT license](LICENSE): use and distribution terms.
 
-当前版本：**0.5.1**。欢迎通过 Issue 或 Pull Request 提供可复核的案例、方法修正和工具改进。开发验证命令：`python -m unittest discover -s tests -v`。
+Current version: **0.5.1**. Issues and pull requests with reproducible cases, methodology corrections, or tool improvements are welcome. To run the tests:
+
+```sh
+python -m unittest discover -s tests -v
+```

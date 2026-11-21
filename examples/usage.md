@@ -1,47 +1,52 @@
-# 调用示例
+# Prompt examples
 
-下面是提示词，不是已执行的研究或结论。新候选都先过 Gate 1，展示裁决后停下；“深入/完整”不能免除这个断点。
+These are prompts, not completed research or established conclusions. Every new candidate starts at Gate 1. The assistant shows its decision and stops; asking for a full or deep investigation does not bypass that checkpoint.
 
-## 评估点子
-
-```text
-使用 $indie-demand-research 评估 AI 发票整理工具。
-我独立维护，只考虑能自然分发的桌面产品。
-先在 15 分钟内核对非模型交付、最强免费替代和具体自然宿主。
-给【就地处死】或【允许立项】及来源，允许立项也先停下等我确认。
-```
-
-## 没有方向
+## Evaluate an idea
 
 ```text
-使用 $indie-demand-research 帮我找少量工具选题。
-我熟悉 Python 和桌面开发，每周 10 小时，目标中文专业用户。
-从挂牌、平台更新和重复手工流程找有来源的候选，不将收入自述当盈利。
-先选最值得查的一项做 Gate 1，不建账本，裁决后停下。
+Use $indie-demand-research to evaluate an AI invoice organizer.
+I will maintain it alone and only want a desktop product with a natural acquisition route.
+Spend up to 15 minutes checking delivery value beyond AI, the strongest free alternative,
+and a specific acquisition host. Report in English with sources and a stop-or-continue decision.
+Even if it passes, stop and wait for my confirmation.
 ```
 
-## 看到 Gate 1 结果后的确认
+## Find directions from scratch
 
 ```text
-我确认推进刚才【允许立项】的“候选 A”。
-进入 Gate 2，只查真实迁移缺口、任务代价与付款者。
-按批写 evidence.json 和 checkpoint.md，发现死穴就停；
-证据支撑后再做 Gate 3 成本/卖点检查与单环节验证卡。
+Use $indie-demand-research to find three possible software tool opportunities.
+I know Python and desktop development and have 10 hours per week, with no preferred industry.
+Find sourced candidates in business listings, platform changes, and repeated manual workflows.
+Do not treat a seller's revenue claim as verified profit.
+Run Gate 1 for each candidate, report in English, and stop without creating an evidence ledger.
 ```
 
-## 恢复中断研究
+## Confirm a candidate after seeing its Gate 1 result
 
 ```text
-继续上次研究，先读 checkpoint.md 确认阶段和我的授权。
-只载入当前未决问题相关的 E 记录，别从头读全部网页。
-按剩余预算处理下一批，完成后写盘。
+I confirm that I want to continue investigating Candidate A, which passed Gate 1 above.
+Enter Gate 2 and investigate actual switching gaps, task costs, and who would pay.
+Write evidence.json and checkpoint.md in small batches and stop if a fatal flaw emerges.
+Only after user evidence supports the proposal should you proceed to Gate 3
+for selling-point and cost checks and a focused validation card. Report in English.
 ```
 
-## 专项核对，不宣称管线通过
+## Resume an interrupted investigation
 
 ```text
-只核对这三款竞品的价格和免费边界，保留原文及日期。
-不扩展选题、完整调研或首版方案，也不宣称商机通过 Gate。
+Continue the previous investigation. Read checkpoint.md first to confirm the stage and my authorization.
+Load only the evidence records relevant to the current open question, rather than rereading every page.
+Handle the next batch within the remaining budget, then save the updated evidence and checkpoint.
+Report in English.
 ```
 
-脚本命令和卡片格式见 [logic-check.md](../references/logic-check.md)、[research-tools.md](../references/research-tools.md)。[格式样例](evidence-format.json)是排除的模拟内容，不能支持真实卖点。
+## Request a limited comparison
+
+```text
+Only check the prices and free-tier limits of these three competitors, retaining sources and dates.
+Do not expand into idea discovery, a full investigation, or a product proposal.
+Do not claim that the opportunity has passed the gates. Report in English.
+```
+
+For commands and card formats, see [proposal validation rules](../references/logic-check.md) and [research tools](../references/research-tools.md). The [format example](evidence-format.json) contains excluded synthetic data and cannot support real selling points. Detailed reference documents and templates are currently in Chinese; preserve their required field names when using the validator.

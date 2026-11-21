@@ -1,6 +1,6 @@
 ---
 name: indie-demand-research
-description: "以可持续赚钱为目标评估工具类独立开发：先熔断 AI 替代、免费供给与分发死穴，经用户确认后靶向取证，再校验卖点、迁移理由和重度成本，交付单环节验证卡。用于找选题、评估项目和商业验证；不用于普通开发或承诺盈利。"
+description: "Evaluate software tool opportunities for solo developers: screen native AI, free alternatives, and distribution first; after user confirmation, research user evidence, switching reasons, and heavy-usage costs. Use for idea discovery, project assessment, and commercial validation, not ordinary development or profit guarantees."
 metadata:
   version: "0.5.1"
 ---
