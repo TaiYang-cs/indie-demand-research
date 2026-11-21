@@ -182,16 +182,16 @@ def unit_economics(config, as_of):
 
 
 def lint_business(data, markdown, public=False):
-    errors, warnings, economics = [], [], None
+    errors, warnings, economics, claim_trace = [], [], None, []
     try:
         visible, config = document_parts(markdown)
         claims = table_section(visible, '卖点', ['卖点 ID', '卖点', '证据 ID'], required=True)
         responses = table_section(visible, '迁移理由', ['反例 ID', '迁移理由', '证据 ID'])
     except ValueError as exc:
-        return {'errors': [str(exc)], 'warnings': [], 'economics': None}
+        return {'errors': [str(exc)], 'warnings': [], 'economics': None, 'claim_trace': []}
     records = {row['id']: row for row in data['records']}
 
-    def user_refs(text, context):
+    def user_refs(text, context, allow_resolved=False):
         refs = re.split(r'[,，\s]+', text.strip())
         if len(refs) != len(set(refs)):
             errors.append(f'{context}: duplicate evidence IDs')
@@ -199,6 +199,8 @@ def lint_business(data, markdown, public=False):
             row = records.get(ref)
             if not row or row['status'] != 'included' or row['access'] != 'primary' or row['observation'] not in ('user_report', 'observed_behavior'):
                 errors.append(f'ORPHAN_CLAIM: {context}: {ref} needs included primary user/observed evidence, not vendor/history/snippet/synthetic')
+            elif row.get('resolution') == 'resolved' and not allow_resolved:
+                errors.append(f'RESOLVED_NEED: {context}: {ref} is resolved; use it as counterevidence, not a current unmet-need premise')
         return set(refs)
 
     seen = set()
@@ -207,9 +209,19 @@ def lint_business(data, markdown, public=False):
             errors.append(f'Invalid/duplicate claim ID: {claim_id}')
         seen.add(claim_id)
         user_refs(refs, claim_id)
+        trace = []
+        for ref in re.split(r'[,，\s]+', refs.strip()):
+            row = records.get(ref)
+            if row:
+                trace.append({key: row.get(key, 'unknown' if key == 'resolution' else None)
+                              for key in ('id', 'source', 'locator', 'accessed_at', 'status',
+                                          'access', 'observation', 'resolution')})
+            else:
+                trace.append({'id': ref, 'source': None})
+        claim_trace.append({'claim_id': claim_id, 'claim': text, 'evidence': trace})
     handled = set()
     for counter_ids, reason, refs in responses:
-        counters = user_refs(counter_ids, 'migration counterevidence')
+        counters = user_refs(counter_ids, 'migration counterevidence', allow_resolved=True)
         support = user_refs(refs, 'migration response')
         if not support - counters:
             errors.append('Migration response needs additional user evidence, not only the counterevidence itself')
@@ -225,4 +237,4 @@ def lint_business(data, markdown, public=False):
         errors.append(f'UNIT_ECONOMICS: {exc}')
     if public and any(token in markdown for token in ('material:', ':\\', '/Users/', '/home/')):
         errors.append('Public opportunity card contains a private material/path locator')
-    return {'errors': errors, 'warnings': warnings, 'economics': economics}
+    return {'errors': errors, 'warnings': warnings, 'economics': economics, 'claim_trace': claim_trace}

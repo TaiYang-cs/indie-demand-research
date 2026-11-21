@@ -119,6 +119,11 @@ def validate(data, public=False):
             signals = row['signals']
             if not isinstance(signals, list) or any(s != 'free_alternative_sufficient' for s in signals) or len(signals) > 1:
                 errors.append(f'{path}.signals must be [] or [free_alternative_sufficient]')
+        if 'resolution' in row:
+            if row['resolution'] not in ('unresolved', 'resolved', 'unknown'):
+                errors.append(f'{path}.resolution must be unresolved/resolved/unknown')
+            elif row['resolution'] == 'resolved' and not nonempty(row.get('counterevidence')):
+                errors.append(f'{path}: resolved evidence needs a sourced explanation in counterevidence')
         if row.get('status') == 'included':
             if row.get('access') == 'snippet':
                 errors.append(f'{path}: a snippet cannot be included as original evidence')

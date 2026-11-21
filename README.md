@@ -1,6 +1,6 @@
 # 独立开发：三阶熔断流水线
 
-**先淘汰 AI、免费替代和分发死穴，再投入取证与开发。** `indie-demand-research` 是面向工具类独立开发、以可持续赚钱为目标的独立中文 Skill，当前版本 **0.5.0**。
+**先淘汰 AI、免费替代和分发死穴，再投入取证与开发。** `indie-demand-research` 是面向工具类独立开发、以可持续赚钱为目标的独立中文 Skill，当前版本 **0.5.1**。
 
 ## 执行方式
 
@@ -52,6 +52,7 @@ python scripts/evidence.py evidence.json --opportunities opportunities.md --stri
 
 跨文档模式会：
 - 阻断没有原始用户证据的卖点；厂商、摘要、历史未重查或排除项不能充当支持。
+- 已核实解决的旧问题保留作反证，不能再支持当前需求缺口；成功摘要逐项列出卖点对应的原始来源，便于回读。
 - 对免费足够却无有来源迁移回应的反例发预警，严格模式下阻断。
 - 重算输入/输出/缓存读写、多次调用、客户自付、重度使用、缓存失效、手续费和 CAC 情景。压力贡献为负时拒绝无限订阅，改点数/限量或 BYOK 后也必须重算。
 
@@ -75,3 +76,5 @@ python scripts/research.py compare evidence.json --markdown output/competitors.m
 [执行入口](SKILL.md) · [Gate 1](references/quick-check.md) · [AI](references/ai-defensibility.md) · [分发](references/distribution.md) · [Gate 2 与上下文预算](references/research-depth.md) · [Gate 3](references/business.md) · [数据格式](references/output.md) · [研究助手](references/research-tools.md)
 
 采用 [MIT 许可](LICENSE)，来源与归属见 [provenance.md](references/provenance.md)。不提交真实客户材料、凭据、订单或整页采集内容。开发验证：`python -m unittest discover -s tests -v`。
+
+真实案例与修复记录：[OneNote → Obsidian 独立试跑及隔离回放](examples/field-test-onenote-20261121.md)。区分真实 Gate 1 否决、确认断点控制回放和假设成本计算，不将它们合成市场验证。

@@ -1,0 +1,30 @@
+{
+  "currency": "USD",
+  "period": "month (assumed)",
+  "billing": "monthly_unlimited",
+  "price": 9,
+  "heavy_tasks": 1000,
+  "payment_fee_rate": 0.05,
+  "payment_fixed_fee": 0.3,
+  "other_cost_per_task": 0.001,
+  "fixed_cost_per_customer": 1,
+  "acquisition_cost_per_customer": 0,
+  "basis": "隔离压力情景：$9/月、1000次/月、每次10000非缓存输入及2000输出Token均为假设，未调用API、未测用户用量；5%和$0.30手续费、其他交付和零买量现金均是假设，零买量不代表零时间成本。gpt-6.2-sol每百万输入$2/输出$10/缓存读$0.10/30分钟缓存写$2.50取自2026-11-21官方价格页。",
+  "models": [
+    {
+      "name": "gpt-6.2-sol optional OCR-assistance stress scenario",
+      "calls_per_task": 1,
+      "input_tokens": 10000,
+      "output_tokens": 2000,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "input_rate": 2,
+      "output_rate": 10,
+      "cache_read_rate": 0.1,
+      "cache_write_rate": 2.5,
+      "payer": "developer",
+      "source": "https://developers.openai.com/api/docs/pricing (short context / standard; observed 2026-11-21)",
+      "as_of": "2026-11-21"
+    }
+  ]
+}

@@ -38,6 +38,7 @@
 | payment | kind、target、details、verification，见下文 |
 | counterevidence / limitation | 反例和限制；counterevidence 可为 null，limitation 需说明范围 |
 | signals（可选） | [] 或 ["free_alternative_sufficient"]，显式标记免费替代够用 |
+| resolution（可选） | unresolved/resolved/unknown；缺失视为 unknown；resolved 须在 counterevidence 保留修复依据及适用范围，禁止当当前缺口的卖点依据 |
 
 可空字符串字段仍须用 null 显式表示未知。payment.kind 仅按实际材料选择，[evidence.md](evidence.md) 保留旧版定义供查阅，不要求每轮搜全所有支付类型。target = none/own_product/alternative。非 none 的金额信号要有 target 和 details；verification 仅经授权核验的交易使用。`verified_*` 必须是 observed_behavior、primary 且有核验定位，脚本不证明交易真实。厂商收入自述不能填成用户核验交易。
 

@@ -18,6 +18,10 @@
 
 全部对外卖点都必须入表；其他段落中的新设计只能标为假设。静态检查不能识别任意散文中藏着的价值主张，也不能判定 E01 的语义是否支持 C1，最后仍需人工逐项核对。不能把“字符串匹配通过”称为测谎或杜绝幻觉。
 
+公开反馈也可能已过时。可选 `resolution` 为 `unresolved/resolved/unknown`，省略按 unknown 处理。只有读到修复/任务已解决的实际依据才标 resolved，并在 `counterevidence` 保存范围、版本和原始定位；不能仅看 issue 是否关闭。resolved 记录允许保留入选作反证，但不能支持“当前还有这个缺口”的卖点或迁移回应，脚本发 `RESOLVED_NEED` 阻断；它仍可出现在迁移表的反例栏。unknown 不等于已证实仍未解决。
+
+成功结果的 `business_check.claim_trace` 逐项列卖点、E ID、原始链接、定位、访问时间、来源分类和解决状态，便于人工回读。该映射不证明语义匹配；真实场景的补充请求不能自动扩成用户从未提出的功能。
+
 ## 反例必须回应
 
 记录可选 `signals: ["free_alternative_sufficient"]` 明示免费足够的反例；没有标记时脚本会检查 `counterevidence`、`alternative_result` 和 `summary` 中部分中英文短语。启发式检测可能漏报/误报，不替代人工读反例，不自动篡改账本。
